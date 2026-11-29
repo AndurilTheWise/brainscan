@@ -32,7 +32,7 @@ Trained for 8 epochs on a 12-core CPU, about 45 minutes in total.
 ## Dataset
 
 [Brain Tumor MRI Images, 44 Classes (Kaggle)](https://www.kaggle.com/datasets/fernando2rad/brain-tumor-mri-images-44c):
-4,479 MRI slices, 15 tumor types plus normal, in three MRI sequences:
+4,479 MRI slices, 14 tumor types plus normal, in three MRI sequences:
 
 | Sequence | What it is | Tumor | Normal |
 |---|---|---|---|
@@ -132,6 +132,6 @@ outputs/        metrics.json and evaluation.png (model weights are git-ignored)
 
 ## Ideas for next steps
 - **Grad-CAM** heatmaps to check *where* the model looks (is it the tumor, or the skull?).
-- **Multi-class**: predict which of the 15 tumor types it is.
+- **Multi-class**: predict which of the 14 tumor types it is.
 - Tune the decision threshold for higher sensitivity.
 - Try a bigger backbone (EfficientNet, ConvNeXt) on a GPU (Google Colab is free).
