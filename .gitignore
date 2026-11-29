@@ -1,0 +1,16 @@
+# Data: third-party dataset, too large for git. See README for download.
+data/raw/
+
+# Training outputs (model weights are large); keep the evaluation figure + metrics
+outputs/*
+!outputs/evaluation.png
+!outputs/metrics.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
