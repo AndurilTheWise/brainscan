@@ -7,7 +7,27 @@ Built with PyTorch using transfer learning (ResNet18 pretrained on ImageNet), tr
 
 ## Results
 
-_Filled in after training — see `outputs/metrics.json` and `outputs/evaluation.png`._
+Held-out test set (415 T1/T2 images, never seen during training or model selection):
+
+| Metric | Score |
+|---|---|
+| Sensitivity (tumors caught) | **99.1%** (333 / 336, 3 missed) |
+| Specificity (normals cleared) | **100%** (79 / 79, 0 false alarms) |
+| ROC-AUC | **0.9997** |
+| Accuracy | 99.3% |
+| Unseen **T1C+** tumors detected | **98.8%** (252 scans, a sequence the model never trained on) |
+
+![Evaluation](outputs/evaluation.png)
+
+The three missed tumors were 2 astrocytomas and 1 granuloma. Strong detection on contrast-enhanced
+T1C+ scans, which the model never saw, suggests it learned tumor features and not a scanner shortcut.
+
+**Take these numbers with caution.** The dataset has no patient IDs, so neighbouring slices from
+the same patient almost certainly appear in both train and test. That makes the test easier than
+diagnosing a brand-new patient. The test set also contains only 79 normal images, so one extra
+error would move specificity by more than a point. Expect lower scores on data from another hospital.
+
+Trained for 8 epochs on a 12-core CPU, about 45 minutes in total.
 
 ## Dataset
 

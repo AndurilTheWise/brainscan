@@ -1,0 +1,12 @@
+{
+  "test_T1_T2": {
+    "n": 415,
+    "accuracy": 0.9927710843373494,
+    "sensitivity": 0.9910714285714286,
+    "specificity": 1.0,
+    "roc_auc": 0.9996986136226642,
+    "false_negatives": 3,
+    "false_positives": 0
+  },
+  "unseen_T1C+_tumors_detected": 0.9880952380952381
+}
